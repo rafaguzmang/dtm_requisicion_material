@@ -52,8 +52,8 @@ class Requisicion(models.Model):
                 'nombre':f"{material.nombre.nombre} {material.nombre.medida if material.nombre.medida else ''}",
                 'cantidad':material.cantidad,
                 'disenador':f"{self.solicitante_id.nombre} ({self.departamento})",
-                'servicio':False,
-                'nesteo':True
+                'nesteo':True,
+
             }
             if not material.comprado:
                 get_compras = self.env['dtm.compras.requerido'].search([("orden_trabajo","=",str(self.folio)),("codigo","=",material.nombre.id)])
