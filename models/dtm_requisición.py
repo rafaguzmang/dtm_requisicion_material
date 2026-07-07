@@ -49,7 +49,7 @@ class Requisicion(models.Model):
                 'orden_trabajo':str(self.folio),
                 'tipo_orden':'Requi',
                 'codigo':material.codigo,
-                'nombre':f"{material.nombre.nombre} {material.nombre.medida if material.nombre.medida else ''}",
+                'nombre':f"{material.nombre.nombre} {material.nombre.medida if material.nombre.medida else ''} ({material.unidad if material.unidad else ''})",
                 'cantidad':material.cantidad,
                 'disenador':f"{self.solicitante_id.nombre} ({self.departamento})",
                 'nesteo':True,
