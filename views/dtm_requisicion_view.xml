@@ -72,6 +72,6 @@
                 </form>
             </field>
         </record>
-        <menuitem id="dtm_requisicion_menu" action="dtm_requisicion_action" />
+        <menuitem id="dtm_requisicion_menu" action="dtm_requisicion_action" groups="group_dtm_requisicion_admin,dtm_requisicion_material.group_dtm_requisicion_user" />
     </data>
 </odoo>

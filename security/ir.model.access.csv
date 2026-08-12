@@ -1,4 +1,7 @@
 id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
-access_dtm_requisicion,access.dtm.requisicion,model_dtm_requisicion,base.group_user,1,1,1,1
-access_dtm_requisicion_material,access.dtm.requisicion.material,model_dtm_requisicion_material,base.group_user,1,1,1,1
+access_dtm_requisicion_admin,access.dtm.requisicion.admin,model_dtm_requisicion,group_dtm_requisicion_admin,1,1,1,1
+access_dtm_requisicion_user,access.dtm.requisicion.user,model_dtm_requisicion,group_dtm_requisicion_user,1,1,1,0
+
+access_dtm_requisicion_material_admin,access.dtm.requisicion.material.admin,model_dtm_requisicion_material,group_dtm_requisicion_admin,1,1,1,1
+access_dtm_requisicion_material_user,access.dtm.requisicion.material.user,model_dtm_requisicion_material,group_dtm_requisicion_user,1,1,1,0
 

@@ -1,0 +1,22 @@
+<odoo>
+    <record id="module_category_dtm_requisicion" model="ir.module.category">
+        <field name="name">Requisición de Material</field>
+        <field name="description">Ayuda para administrar permisos</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_dtm_requisicion_admin" model="res.groups">
+        <field name="name">Admin Requisición de Material</field>
+        <field name="category_id" ref="module_category_dtm_requisicion"/>
+        <field name="implied_ids"  eval="[(4,ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="group_dtm_requisicion_user" model="res.groups">
+        <field name="name">User Requisición de Material</field>
+        <field name="category_id" ref="module_category_dtm_requisicion"/>
+        <field name="implied_ids"  eval="[(4,ref('base.group_user'))]"/>
+    </record>
+
+    
+</odoo>
