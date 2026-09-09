@@ -33,7 +33,7 @@ class Requisicion(models.Model):
     servicio = fields.Char(string="OT/OT Servicio")
     departamento = fields.Selection(string="Departamento",selection=[("diseno","Diseño"),("almacen","Almacén"),("ventas","Ventas"),
                                                                      ("produccion","Producción"),("direccion","Dirección"),("mantenimiento","Mantenimiento"),
-                                                                     ("calidad","Calidad"),("sistemas","Sistemas")],default= direccion_default)
+                                                                     ("calidad","Calidad"),("sistemas","Sistemas")],default="almacen")
     solicitante_id = fields.Many2one('dtm.hr.empleados',string="Solicitó", require=True)
     date_in = fields.Date(string="Fecha de Solicitud", default=datetime.today(), readonly=True)
 
@@ -71,3 +71,20 @@ class Materiales(models.Model):
     unidad = fields.Char(string="Unidad")
     cantidad = fields.Integer(string="Cantidad")
     comprado = fields.Boolean(string="Comprado",readonly = True)
+    cotizacion = fields.Boolean(default=False,compute="_compute_cotizaciones")
+
+    def _compute_cotizaciones(self):
+        for record in self:
+            record.cotizacion = False  # valor por defecto, evita registros "colgados" de una ejecución anterior
+
+            if not (record.codigo and record.nombre.nombre and record.cantidad):
+                continue  # salta a la siguiente iteración si falta algún dato requerido
+
+            nombre_busqueda = f"{record.nombre.nombre} {record.nombre.medida or ''} ({record.unidad or ''})"
+
+            existe_cotizacion = self.env["dtm.compras.requerido"].search([
+                ("codigo", "=", record.codigo),
+                ("orden_trabajo", "=", record.model_id.folio),
+            ], limit=1)
+
+            record.cotizacion = bool(existe_cotizacion)

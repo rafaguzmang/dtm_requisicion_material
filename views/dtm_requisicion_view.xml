@@ -61,11 +61,12 @@
                             <field name="facturas"/>
                          </group>
                         <field name="material_ids">
-                            <tree editable="bottom" >
+                            <tree editable="bottom" decoration-info = "cotizacion" >
                                 <field name="nombre"/>
                                 <field name="unidad" />
                                 <field name="cantidad" options='{"type": "number"}'/>
                                 <field name="comprado" />
+                                <field name="cotizacion" invisible="1"/>
                             </tree>
                         </field>
                     </sheet>
