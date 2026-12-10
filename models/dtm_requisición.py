@@ -31,10 +31,10 @@ class Requisicion(models.Model):
     #-------------------------------- Datos -------------------------------------
     folio = fields.Integer(string="Folio", default=action_autoNum, readonly=True)
     servicio = fields.Char(string="OT/OT Servicio")
-    departamento = fields.Selection(string="Departamento",selection=[("diseno","Diseño"),("almacen","Almacén"),("ventas","Ventas"),
+    departamento = fields.Selection(string="Área Solicitante",selection=[("diseno","Diseño"),("almacen","Almacén"),("ventas","Ventas"),
                                                                      ("produccion","Producción"),("direccion","Dirección"),("mantenimiento","Mantenimiento"),
                                                                      ("calidad","Calidad"),("sistemas","Sistemas")],default="almacen")
-    solicitante_id = fields.Many2one('dtm.hr.empleados',string="Solicitó", require=True)
+    solicitante_id = fields.Many2one('dtm.hr.empleados',string="Nombre del Solicitante", require=True)
     date_in = fields.Date(string="Fecha de Solicitud", default=datetime.today(), readonly=True)
 
     tipo = fields.Selection(string="Tipo de Servicio", selection=[("proyecto", "Proyecto"), ("servicio", "Servicio"),
@@ -66,7 +66,7 @@ class Materiales(models.Model):
 
     model_id = fields.Many2one("dtm.requisicion")
 
-    nombre = fields.Many2one("dtm.diseno.almacen",string="Material")
+    nombre = fields.Many2one("dtm.diseno.almacen",string="Descripción")
     codigo = fields.Integer(related='nombre.id')
     unidad = fields.Char(string="Unidad")
     cantidad = fields.Integer(string="Cantidad")
