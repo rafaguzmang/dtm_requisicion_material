@@ -13,7 +13,7 @@
             <field name="arch" type="xml">
                 <tree delete="false" >
                     <field name="folio"/>
-                    <field name="servicio"/>
+                    <!-- <field name="servicio"/> -->
                     <field name="departamento"/>
                     <field name="solicitante_id" />
                     <field name="date_in" widget="date"/>
@@ -30,7 +30,7 @@
                         <button type="object" name="action_comprar" string="Solicitar"  icon="fa-shopping-cart" class="btn btn-primary" />
                     </header>
                     <sheet>
-                         <div class="oe_button_box" name="button_box">
+                         <!-- <div class="oe_button_box" name="button_box">
                             <button name="action_pasive" type="object" string="Cliente" class="oe_stat_button" icon="fa-calendar">
                                 <field name="date_in"  string="" widget="statinfo"/>
                             </button>
@@ -38,12 +38,12 @@
                                 <field name="solicitante_id"  string="" widget="statinfo"/>
                             </button>
 
-                        </div>
-                        <h1> Requisición de Material </h1>
+                        </div> -->
+                        <h1> Requisición de Material Indirecto y Consumibles </h1>
 
                         <group class="col-12">
                                 <group class="col-6">
-                                    <field name="servicio" />
+                                    <!-- <field name="servicio" /> -->
                                     <field name="departamento"/>
                                     <field name="solicitante_id"/>
                                     <field name="date_in"/>
@@ -52,23 +52,31 @@
                                      <group style="color:#f00">
                                         <field name="folio" />
                                      </group>
-                                    <field name="tipo"/>
+                                    <!-- <field name="tipo"/> -->
 
                                 </group>
                         </group>
                          <group class="col-12" style="border-top: 1px solid rgba(0, 0, 0, .2); padding-top: 6px;">
-                            <field name="extraordinarias"/>
-                            <field name="facturas"/>
+                            <!-- <field name="extraordinarias"/> -->
+                            <!-- <field name="facturas"/> -->
                          </group>
+                        <div style="background-color: #e9ecef; padding: 8px 12px; font-weight: bold; text-align: center; border-radius: 4px 4px 0 0;">
+                            MATERIAL REQUERIDO
+                        </div>
                         <field name="material_ids">
-                            <tree editable="bottom" decoration-info = "cotizacion" >
+                            <tree editable="bottom" decoration-info="cotizacion or comprado">
                                 <field name="nombre"/>
-                                <field name="unidad" />
+                                <field name="unidad"/>
                                 <field name="cantidad" options='{"type": "number"}'/>
-                                <field name="comprado" />
+                                <field name="comprado"/>
                                 <field name="cotizacion" invisible="1"/>
                             </tree>
                         </field>
+                           <div class="text-end text-muted mt-4" style="font-size: 0.7em; line-height: 1.3;">
+                            <div>DTM-FOR-ALM-02</div>
+                            <div>Revisión 01</div>
+                            <div>Fecha de Revisión: 11/30/2026</div>
+                        </div>
                     </sheet>
                 </form>
             </field>
