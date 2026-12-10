@@ -61,7 +61,7 @@
                             <field name="facturas"/>
                          </group>
                         <field name="material_ids">
-                            <tree editable="bottom" decoration-info = "cotizacion" >
+                            <tree editable="bottom" decoration-info = "cotizacion or comprado" >
                                 <field name="nombre"/>
                                 <field name="unidad" />
                                 <field name="cantidad" options='{"type": "number"}'/>
